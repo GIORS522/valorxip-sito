@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValorXIP · Il viaggio di Pinocchio</title>
+<meta name="description" content="ValorXIP: impara gli scacchi con Pinocchio e XIP, il Grillo Parlante robot. Un pezzo alla volta, in 5 lingue.">
+<meta property="og:title" content="ValorXIP · Il viaggio di Pinocchio">
+<meta property="og:description" content="Impara gli scacchi con Pinocchio e XIP, un pezzo alla volta.">
+<meta property="og:image" content="https://valorxip.com/img/anteprima.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+@font-face{font-family:"Cinzel";src:url("img/Cinzel-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{
+  --blu:#13285a; --blu2:#1d3c80; --oro:#e8a93a; --oro2:#ffd27a;
+  --carta:#fbf3e2; --inchiostro:#3a2614; --rosso:#b8332a; --azzurro:#3fc3ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--inchiostro);background:var(--carta);line-height:1.55;font-size:18px}
+h1,h2,h3,.btn,.lang button{font-family:"Cinzel",Georgia,serif;font-weight:700}
+img{max-width:100%;display:block}
+
+/* lingue */
+.lang{position:fixed;top:12px;right:12px;z-index:10;display:flex;gap:4px;background:rgba(19,40,90,.85);padding:5px;border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.lang button{border:0;background:transparent;color:#fff;font-size:13px;padding:6px 9px;border-radius:20px;cursor:pointer;letter-spacing:.5px}
+.lang button[aria-pressed="true"]{background:var(--oro);color:var(--blu)}
+
+/* copertina */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 40px;text-align:center;overflow:hidden;
+  background:url("img/paese.webp") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,40,90,.25) 0%,rgba(19,40,90,.05) 40%,rgba(19,40,90,.75) 100%)}
+.hero>*{position:relative}
+.logo{width:min(560px,88vw);filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.coppia{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,60px);margin-top:-10px;width:min(900px,100%)}
+.pinocchio{width:clamp(130px,24vw,260px);animation:dondola 3s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.xip-box{display:flex;flex-direction:column;align-items:center}
+.fumetto{background:#fff;border-radius:18px;padding:12px 16px;max-width:300px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3);position:relative;margin-bottom:10px;text-align:left}
+.fumetto::after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-10px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
+.xip{width:clamp(110px,18vw,200px);animation:vola 2.6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(63,195,255,.55))}
+@keyframes dondola{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes vola{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@media (prefers-reduced-motion:reduce){.pinocchio,.xip{animation:none}}
+.slogan{color:#fff;font-size:clamp(20px,3vw,30px);margin:22px 0 18px;text-shadow:0 2px 8px rgba(0,0,0,.7);font-family:"Cinzel",Georgia,serif}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--oro2),var(--oro));color:var(--blu);font-size:22px;padding:16px 38px;border-radius:40px;text-decoration:none;border:3px solid #fff;box-shadow:0 6px 0 #a86f12,0 10px 20px rgba(0,0,0,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.presto{cursor:default;opacity:.95}
+.nota{color:#fff;font-size:15px;margin-top:14px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+
+/* sezioni */
+section{padding:70px 20px}
+.wrap{max-width:1000px;margin:0 auto}
+h2{color:var(--blu);font-size:clamp(26px,4vw,38px);text-align:center;margin-bottom:12px}
+.sotto{text-align:center;max-width:680px;margin:0 auto 40px}
+.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 4px 18px rgba(58,38,20,.1);border-top:6px solid var(--oro)}
+.card h3{color:var(--blu);font-size:20px;margin-bottom:8px}
+.ico{font-size:34px;margin-bottom:8px}
+
+.tappe{background:linear-gradient(180deg,var(--blu),var(--blu2));color:#fff}
+.tappe h2{color:var(--oro2)}
+.medaglie{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;text-align:center}
+.medaglie figure img{width:110px;margin:0 auto 8px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.medaglie figcaption{font-family:"Cinzel",Georgia,serif;font-size:15px}
+.medaglie .num{display:block;color:var(--oro2);font-size:13px}
+
+.adulti .wrap{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center}
+.adulti img{width:170px}
+.adulti ul{list-style:none;max-width:560px}
+.adulti li{padding:8px 0 8px 34px;position:relative}
+.adulti li::before{content:"♟";position:absolute;left:4px;color:var(--oro);font-size:20px}
+
+.contatti{text-align:center;background:#f3e6c7}
+.contatti a{color:var(--rosso);font-weight:bold;font-size:22px}
+@media (max-width:600px){
+  .hero{padding-top:60px;min-height:auto}
+  .logo{width:72vw}
+  .pinocchio{width:30vw}.xip{width:24vw}
+  .fumetto{font-size:13px;padding:8px 11px;max-width:52vw}
+  .slogan{margin:14px 0 12px}
+  .btn{font-size:17px;padding:13px 24px}
+  body{font-size:17px}
+}
+footer{text-align:center;padding:26px;font-size:14px;color:#7a6a55}
+</style>
+</head>
+<body>
+
+<nav class="lang" aria-label="Lingua">
+  <button data-l="it">IT</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="de">DE</button><button data-l="es">ES</button>
+</nav>
+
+<header class="hero">
+  <img class="logo" src="img/logo.webp" alt="ValorXIP · Il viaggio di Pinocchio" width="900" height="450">
+  <div class="coppia">
+    <img class="pinocchio" src="img/pinocchio.webp" alt="Pinocchio" width="347" height="520">
+    <div class="xip-box">
+      <p class="fumetto" data-t="xip"></p>
+      <img class="xip" src="img/xip.webp" alt="XIP" width="475" height="520">
+    </div>
+  </div>
+  <p class="slogan" data-t="slogan"></p>
+  <span class="btn presto" data-t="gioca"></span>
+  <p class="nota" data-t="nota"></p>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="h_come"></h2>
+    <p class="sotto" data-t="come_intro"></p>
+    <div class="tre">
+      <div class="card"><div class="ico">♟</div><h3 data-t="c1t"></h3><p data-t="c1"></p></div>
+      <div class="card"><div class="ico">🦗</div><h3 data-t="c2t"></h3><p data-t="c2"></p></div>
+      <div class="card"><div class="ico">🏅</div><h3 data-t="c3t"></h3><p data-t="c3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tappe">
+  <div class="wrap">
+    <h2 data-t="h_tappe"></h2>
+    <p class="sotto" data-t="tappe_intro"></p>
+    <div class="medaglie">
+      <figure><img src="img/m_pedone.webp" alt=""><figcaption><span class="num">1</span><span data-t="t1"></span></figcaption></figure>
+      <figure><img src="img/m_torre.webp" alt=""><figcaption><span class="num">2</span><span data-t="t2"></span></figcaption></figure>
+      <figure><img src="img/m_alfiere.webp" alt=""><figcaption><span class="num">3</span><span data-t="t3"></span></figcaption></figure>
+      <figure><img src="img/m_cavallo.webp" alt=""><figcaption><span class="num">4</span><span data-t="t4"></span></figcaption></figure>
+      <figure><img src="img/m_regina_re.webp" alt=""><figcaption><span class="num">5</span><span data-t="t5"></span></figcaption></figure>
+      <figure><img src="img/m_scacchiera.webp" alt=""><figcaption><span class="num">6</span><span data-t="t6"></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="adulti">
+  <div class="wrap">
+    <img src="img/pinocchio.webp" alt="" width="170">
+    <div>
+      <h2 data-t="h_adulti" style="text-align:left"></h2>
+      <ul>
+        <li data-t="a1"></li>
+        <li data-t="a2"></li>
+        <li data-t="a3"></li>
+        <li data-t="a4"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contatti">
+  <div class="wrap">
+    <h2 data-t="h_contatti"></h2>
+    <p class="sotto" data-t="contatti"></p>
+    <a href="mailto:info@valorxip.com">info@valorxip.com</a>
+  </div>
+</section>
+
+<footer>© 2026 ValorXIP · <span data-t="footer"></span></footer>
+
+<script>
+const T={
+it:{xip:"Ciao! Io sono XIP, il tuo Grillo Parlante. Con Pinocchio imparerai gli scacchi, un pezzo alla volta!",
+ slogan:"Impara gli scacchi con Pinocchio, un pezzo alla volta",
+ gioca:"PRESTO IN VIAGGIO!",nota:"Il gioco sarà online molto presto. Torna a trovarci!",
+ h_come:"Come si gioca",come_intro:"Pinocchio vuole diventare un bambino vero… e anche imparare gli scacchi! Parti con lui dal paese di Geppetto.",
+ c1t:"Un pezzo alla volta",c1:"Ogni tappa insegna un pezzo nuovo con piccoli livelli: prima come si muove, poi gli ostacoli, poi la caccia.",
+ c2t:"XIP ti aiuta",c2:"XIP, il Grillo Parlante robot, ti dà consigli quando serve e applaude quando ce la fai.",
+ c3t:"Vinci le medaglie",c3:"Alla fine di ogni tappa Pinocchio ti consegna una medaglia d'oro. Riuscirai a raccoglierle tutte?",
+ h_tappe:"Le 6 tappe del viaggio",tappe_intro:"Dal più piccolo dei pezzi fino alla prima vera partita.",
+ t1:"Il pedone",t2:"La torre",t3:"L'alfiere",t4:"Il cavallo",t5:"La regina e il re",t6:"La prima partita",
+ h_adulti:"Per genitori e insegnanti",
+ a1:"Pensato per bambini e ragazzi che partono da zero.",
+ a2:"Ogni tappa unisce una regola degli scacchi a un piccolo valore, come dire la verità o non arrendersi.",
+ a3:"In 5 lingue: italiano, inglese, francese, tedesco e spagnolo.",
+ a4:"Si gioca dal browser, senza registrazione.",
+ h_contatti:"Scrivici",contatti:"Sei una scuola, un circolo di scacchi o un genitore curioso? Ci farà piacere sentirti.",
+ footer:"Il viaggio di Pinocchio"},
+en:{xip:"Hi! I'm XIP, your Talking Cricket. With Pinocchio you'll learn chess, one piece at a time!",
+ slogan:"Learn chess with Pinocchio, one piece at a time",
+ gioca:"THE JOURNEY STARTS SOON!",nota:"The game will be online very soon. Come back and visit us!",
+ h_come:"How to play",come_intro:"Pinocchio wants to become a real boy… and learn chess too! Set off with him from Geppetto's village.",
+ c1t:"One piece at a time",c1:"Each stage teaches a new piece through short levels: first how it moves, then obstacles, then the hunt.",
+ c2t:"XIP helps you",c2:"XIP, the robot Talking Cricket, gives you tips when you need them and cheers when you succeed.",
+ c3t:"Win the medals",c3:"At the end of each stage Pinocchio gives you a gold medal. Can you collect them all?",
+ h_tappe:"The 6 stages of the journey",tappe_intro:"From the smallest piece to your very first game.",
+ t1:"The pawn",t2:"The rook",t3:"The bishop",t4:"The knight",t5:"The queen and the king",t6:"The first game",
+ h_adulti:"For parents and teachers",
+ a1:"Designed for children who are starting from scratch.",
+ a2:"Each stage pairs a chess rule with a small value, like telling the truth or never giving up.",
+ a3:"In 5 languages: Italian, English, French, German and Spanish.",
+ a4:"Play in the browser, no sign-up needed.",
+ h_contatti:"Write to us",contatti:"Are you a school, a chess club or a curious parent? We'd love to hear from you.",
+ footer:"Pinocchio's Journey"},
+fr:{xip:"Salut ! Je suis XIP, ton Grillon-Parlant. Avec Pinocchio, tu vas apprendre les échecs, une pièce à la fois !",
+ slogan:"Apprends les échecs avec Pinocchio, une pièce à la fois",
+ gioca:"LE VOYAGE COMMENCE BIENTÔT !",nota:"Le jeu sera en ligne très bientôt. Reviens nous voir !",
+ h_come:"Comment jouer",come_intro:"Pinocchio veut devenir un vrai petit garçon… et apprendre les échecs aussi ! Pars avec lui du village de Geppetto.",
+ c1t:"Une pièce à la fois",c1:"Chaque étape enseigne une nouvelle pièce en petits niveaux : d'abord comment elle bouge, puis les obstacles, puis la chasse.",
+ c2t:"XIP t'aide",c2:"XIP, le Grillon-Parlant robot, te donne des conseils quand il le faut et t'applaudit quand tu réussis.",
+ c3t:"Gagne les médailles",c3:"À la fin de chaque étape, Pinocchio te remet une médaille d'or. Arriveras-tu à toutes les collectionner ?",
+ h_tappe:"Les 6 étapes du voyage",tappe_intro:"De la plus petite pièce jusqu'à ta première vraie partie.",
+ t1:"Le pion",t2:"La tour",t3:"Le fou",t4:"Le cavalier",t5:"La dame et le roi",t6:"La première partie",
+ h_adulti:"Pour les parents et les enseignants",
+ a1:"Conçu pour les enfants qui partent de zéro.",
+ a2:"Chaque étape associe une règle des échecs à une petite valeur, comme dire la vérité ou ne jamais abandonner.",
+ a3:"En 5 langues : italien, anglais, français, allemand et espagnol.",
+ a4:"On joue dans le navigateur, sans inscription.",
+ h_contatti:"Écris-nous",contatti:"Tu es une école, un club d'échecs ou un parent curieux ? Nous serons ravis de te lire.",
+ footer:"Le voyage de Pinocchio"},
+de:{xip:"Hallo! Ich bin XIP, deine sprechende Grille. Mit Pinocchio lernst du Schach, eine Figur nach der anderen!",
+ slogan:"Lerne Schach mit Pinocchio, eine Figur nach der anderen",
+ gioca:"DIE REISE BEGINNT BALD!",nota:"Das Spiel ist bald online. Schau wieder vorbei!",
+ h_come:"So wird gespielt",come_intro:"Pinocchio will ein echter Junge werden… und auch Schach lernen! Brich mit ihm aus Geppettos Dorf auf.",
+ c1t:"Eine Figur nach der anderen",c1:"Jede Etappe lehrt eine neue Figur in kleinen Levels: erst wie sie zieht, dann Hindernisse, dann die Jagd.",
+ c2t:"XIP hilft dir",c2:"XIP, die sprechende Roboter-Grille, gibt dir Tipps, wenn du sie brauchst, und klatscht, wenn du es schaffst.",
+ c3t:"Gewinne die Medaillen",c3:"Am Ende jeder Etappe überreicht dir Pinocchio eine Goldmedaille. Schaffst du es, alle zu sammeln?",
+ h_tappe:"Die 6 Etappen der Reise",tappe_intro:"Von der kleinsten Figur bis zu deiner ersten echten Partie.",
+ t1:"Der Bauer",t2:"Der Turm",t3:"Der Läufer",t4:"Der Springer",t5:"Die Dame und der König",t6:"Die erste Partie",
+ h_adulti:"Für Eltern und Lehrkräfte",
+ a1:"Gedacht für Kinder, die bei null anfangen.",
+ a2:"Jede Etappe verbindet eine Schachregel mit einem kleinen Wert, wie die Wahrheit sagen oder nicht aufgeben.",
+ a3:"In 5 Sprachen: Italienisch, Englisch, Französisch, Deutsch und Spanisch.",
+ a4:"Gespielt wird im Browser, ohne Anmeldung.",
+ h_contatti:"Schreib uns",contatti:"Bist du eine Schule, ein Schachverein oder neugierige Eltern? Wir freuen uns auf deine Nachricht.",
+ footer:"Pinocchios Reise"},
+es:{xip:"¡Hola! Soy XIP, tu Grillo Parlante. ¡Con Pinocho aprenderás ajedrez, una pieza cada vez!",
+ slogan:"Aprende ajedrez con Pinocho, una pieza cada vez",
+ gioca:"¡EL VIAJE EMPIEZA PRONTO!",nota:"El juego estará en línea muy pronto. ¡Vuelve a visitarnos!",
+ h_come:"Cómo se juega",come_intro:"Pinocho quiere ser un niño de verdad… ¡y también aprender ajedrez! Parte con él desde el pueblo de Geppetto.",
+ c1t:"Una pieza cada vez",c1:"Cada etapa enseña una pieza nueva con pequeños niveles: primero cómo se mueve, luego los obstáculos, luego la caza.",
+ c2t:"XIP te ayuda",c2:"XIP, el Grillo Parlante robot, te da consejos cuando hace falta y aplaude cuando lo consigues.",
+ c3t:"Gana las medallas",c3:"Al final de cada etapa Pinocho te entrega una medalla de oro. ¿Conseguirás reunirlas todas?",
+ h_tappe:"Las 6 etapas del viaje",tappe_intro:"Desde la pieza más pequeña hasta tu primera partida de verdad.",
+ t1:"El peón",t2:"La torre",t3:"El alfil",t4:"El caballo",t5:"La reina y el rey",t6:"La primera partida",
+ h_adulti:"Para padres y profesores",
+ a1:"Pensado para niños y niñas que empiezan desde cero.",
+ a2:"Cada etapa une una regla del ajedrez con un pequeño valor, como decir la verdad o no rendirse.",
+ a3:"En 5 idiomas: italiano, inglés, francés, alemán y español.",
+ a4:"Se juega en el navegador, sin registro.",
+ h_contatti:"Escríbenos",contatti:"¿Eres una escuela, un club de ajedrez o un padre curioso? Nos encantará saber de ti.",
+ footer:"El viaje de Pinocho"}
+};
+function setLang(l){
+  if(!T[l])l="it";
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=T[l][e.dataset.t]||T.it[e.dataset.t]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  try{localStorage.setItem("valorxip_lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let start="it";
+try{start=localStorage.getItem("valorxip_lang")||(navigator.language||"it").slice(0,2)}catch(e){}
+setLang(start);
+</script>
+</body>
+</html>
