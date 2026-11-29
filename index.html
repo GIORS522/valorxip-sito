@@ -14,55 +14,33 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="stile.css">
 <style>
-/* 29/11/2026: nella copertina girano le immagini del gioco, logo e scritte restano fermi */
-.vetrina{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,24px);width:min(1100px,100%);margin-top:6px}
-.vetrina .pinocchio{width:clamp(90px,14vw,170px)}
-.vetrina .xip{width:clamp(80px,12vw,150px)}
-.vetrina .fumetto{font-size:15px;max-width:220px}
-.schermo{position:relative;flex:0 1 620px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 28px rgba(0,0,0,.5);background:#13285a;align-self:center}
-.sf{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.sf.on{opacity:1}
-.sf img{width:100%;height:100%;object-fit:cover}
-.didascalia{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 10px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff;font-family:"Cinzel",Georgia,serif;font-size:15px;text-align:center}
-.puntini{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.puntini button{width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);padding:0;cursor:pointer}
-.puntini button.on{background:var(--oro2);border-color:var(--oro2)}
-@media (max-width:760px){
-  .vetrina{flex-wrap:wrap}
-  .schermo{order:-1;flex-basis:100%}
-  .vetrina .fumetto{font-size:13px;max-width:56vw}
-}
-/* il panorama del paese scorre piano da sinistra a destra e torna indietro */
-.hero{background:url("img/paese.webp") 0% 50%/cover no-repeat;animation:panorama 50s ease-in-out infinite alternate}
-@keyframes panorama{from{background-position:0% 50%}to{background-position:100% 50%}}
-@media (prefers-reduced-motion:reduce){.sf{transition:none}.hero{animation:none;background-position:50% 50%}}
+/* 29/11/2026: il panorama del paese gira a 360 gradi (tre copie una dopo l'altra che scorrono senza fine) */
+.hero{background:#13285a;min-height:min(88vh,860px);justify-content:center}
+.panorama{position:absolute;inset:0;overflow:hidden}
+.striscia{position:absolute;top:0;left:0;height:100%;display:flex;animation:giro 120s linear infinite;will-change:transform}
+.striscia img{height:100%;width:auto;max-width:none;flex:none}
+@keyframes giro{from{transform:translateX(0)}to{transform:translateX(-33.3333%)}}
+.hero::before{z-index:1}
+.hero>*:not(.panorama){position:relative;z-index:2}
+.collodi{max-width:min(760px,92vw);padding:9px 22px;font-size:clamp(14px,2.2vw,18px);line-height:1.4}
+@media (prefers-reduced-motion:reduce){.striscia{animation:none}}
 </style>
 </head>
 <body data-pagina="home">
 <div id="barra"></div>
 
 <header class="hero">
+  <div class="panorama" aria-hidden="true"><div class="striscia"><img src="img/paese.webp" alt=""><img src="img/paese.webp" alt=""><img src="img/paese.webp" alt=""></div></div>
   </div>
   <img class="logo" src="img/logo.webp" alt="ValorXIP · Il magico mondo degli scacchi" width="900" height="450">
   <p class="collodi" data-t="collodi2"></p>
-  <div class="vetrina">
+  <div class="coppia">
     <img class="pinocchio" src="img/pinocchio.webp" alt="Pinocchio" width="520" height="780">
-    <div class="schermo">
-      <div class="sf on"><img src="img/screen/1_pagina_iniziale.webp" alt="" width="1200" height="675"></div>
-      <div class="sf"><img src="img/screen/2_sei_tappe.webp" alt="" width="1200" height="675"></div>
-      <div class="sf"><img src="img/screen/3_tappa_torre_con_XIP.webp" alt="" width="1200" height="675"></div>
-      <div class="sf"><img src="img/screen/4_sfida_gli_avversari.webp" alt="" width="1200" height="675"></div>
-      <div class="sf"><img src="img/screen/5_partita_con_Mangiafuoco.webp" alt="" width="1200" height="675"></div>
-      <div class="sf"><img src="img/screen/6_album_figurine.webp" alt="" width="1200" height="675"></div>
-      <div class="sf"><img src="img/screen/7_storia_di_Pinocchio.webp" alt="" width="1200" height="675"></div>
-      <p class="didascalia" id="didascalia"></p>
-    </div>
     <div class="xip-box">
       <p class="fumetto" data-t="xip"></p>
       <img class="xip" src="img/xip.webp" alt="XIP" width="520" height="569">
     </div>
   </div>
-  <div class="puntini" id="puntini"></div>
   <p class="slogan" data-t="slogan"></p>
   <div class="bottoni">
     <a class="btn" href="tester.html" data-t="b_tester"></a>
@@ -107,7 +85,7 @@
 <script>
 window.P={
 it:{g0:"Il paese di Geppetto",_titolo:"ValorXIP · Il magico mondo degli scacchi",
- collodi2:"Ispirato a «Le avventure di Pinocchio» di Carlo Collodi",
+ collodi2:"Ispirato all'opera «Le avventure di Pinocchio. Storia di un burattino» di Carlo Collodi (1883)",
  xip:"Ciao! Sono XIP, il grillo saggio. Con Pinocchio imparerai gli scacchi, un pezzo alla volta!",
  slogan:"Impara gli scacchi con Pinocchio, un pezzo alla volta",
  b_tester:"Diventa tester",b_gioco:"Scopri il gioco",
@@ -130,7 +108,7 @@ it:{g0:"Il paese di Geppetto",_titolo:"ValorXIP · Il magico mondo degli scacchi
  tester:"Prima di uscire su Google Play, ValorXIP deve essere provato per 14 giorni da almeno 12 persone. Hai un telefono Android? Diventa uno dei nostri tester: è gratis e bastano pochi minuti.",
  contatti:"Sei una scuola, un circolo di scacchi o un genitore curioso? Scrivici:"},
 en:{g0:"Geppetto's village",_titolo:"ValorXIP · The Magical World of Chess",
- collodi2:"Inspired by “The Adventures of Pinocchio” by Carlo Collodi",
+ collodi2:"Inspired by the work “The Adventures of Pinocchio. Story of a Puppet” by Carlo Collodi (1883)",
  xip:"Hi! I'm XIP, the wise cricket. With Pinocchio you'll learn chess, one piece at a time!",
  slogan:"Learn chess with Pinocchio, one piece at a time",
  b_tester:"Become a tester",b_gioco:"Discover the game",
@@ -153,7 +131,7 @@ en:{g0:"Geppetto's village",_titolo:"ValorXIP · The Magical World of Chess",
  tester:"Before it comes out on Google Play, ValorXIP must be tested for 14 days by at least 12 people. Do you have an Android phone? Become one of our testers: it's free and only takes a few minutes.",
  contatti:"Are you a school, a chess club or a curious parent? Write to us:"},
 fr:{g0:"Le village de Geppetto",_titolo:"ValorXIP · Le monde magique des échecs",
- collodi2:"Inspiré des « Aventures de Pinocchio » de Carlo Collodi",
+ collodi2:"Inspiré de l'œuvre « Les Aventures de Pinocchio. Histoire d'une marionnette » de Carlo Collodi (1883)",
  xip:"Salut ! Je suis XIP, le grillon sage. Avec Pinocchio, tu vas apprendre les échecs, une pièce à la fois !",
  slogan:"Apprends les échecs avec Pinocchio, une pièce à la fois",
  b_tester:"Devenir testeur",b_gioco:"Découvrir le jeu",
@@ -176,7 +154,7 @@ fr:{g0:"Le village de Geppetto",_titolo:"ValorXIP · Le monde magique des échec
  tester:"Avant de sortir sur Google Play, ValorXIP doit être testé pendant 14 jours par au moins 12 personnes. Tu as un téléphone Android ? Deviens l'un de nos testeurs : c'est gratuit et ça ne prend que quelques minutes.",
  contatti:"Tu es une école, un club d'échecs ou un parent curieux ? Écris-nous :"},
 de:{g0:"Geppettos Dorf",_titolo:"ValorXIP · Die Zauberwelt des Schachs",
- collodi2:"Inspiriert von „Die Abenteuer des Pinocchio“ von Carlo Collodi",
+ collodi2:"Inspiriert vom Werk „Die Abenteuer des Pinocchio. Geschichte einer Holzpuppe“ von Carlo Collodi (1883)",
  xip:"Hallo! Ich bin XIP, die weise Grille. Mit Pinocchio lernst du Schach, eine Figur nach der anderen!",
  slogan:"Lerne Schach mit Pinocchio, eine Figur nach der anderen",
  b_tester:"Tester werden",b_gioco:"Das Spiel entdecken",
@@ -199,7 +177,7 @@ de:{g0:"Geppettos Dorf",_titolo:"ValorXIP · Die Zauberwelt des Schachs",
  tester:"Bevor ValorXIP bei Google Play erscheint, muss es 14 Tage lang von mindestens 12 Personen getestet werden. Hast du ein Android-Handy? Werde einer unserer Tester: Es ist kostenlos und dauert nur ein paar Minuten.",
  contatti:"Bist du eine Schule, ein Schachverein oder neugierige Eltern? Schreib uns:"},
 es:{g0:"El pueblo de Geppetto",_titolo:"ValorXIP · El mundo mágico del ajedrez",
- collodi2:"Inspirado en «Las aventuras de Pinocho» de Carlo Collodi",
+ collodi2:"Inspirado en la obra «Las aventuras de Pinocho. Historia de un títere» de Carlo Collodi (1883)",
  xip:"¡Hola! Soy XIP, el grillo sabio. ¡Con Pinocho aprenderás ajedrez, una pieza cada vez!",
  slogan:"Aprende ajedrez con Pinocho, una pieza cada vez",
  b_tester:"Hazte tester",b_gioco:"Descubre el juego",
@@ -224,18 +202,5 @@ es:{g0:"El pueblo de Geppetto",_titolo:"ValorXIP · El mundo mágico del ajedrez
 };
 </script>
 <script src="lingua.js"></script>
-<script>
-(function(){
-  var sf=[].slice.call(document.querySelectorAll(".sf")),i=0,t;
-  var cap=["f1","f2","f3","f4","f5","f6","f7"];
-  var pd=document.getElementById("puntini");
-  sf.forEach(function(_,k){var b=document.createElement("button");b.setAttribute("aria-label",String(k+1));b.onclick=function(){vai(k);riparti();};pd.appendChild(b);});
-  function testo(){var P=window.P[window.VXLANG]||window.P.it;document.getElementById("didascalia").textContent=P[cap[i]]||"";}
-  function vai(k){sf[i].classList.remove("on");pd.children[i].classList.remove("on");i=k;sf[i].classList.add("on");pd.children[i].classList.add("on");testo();}
-  function riparti(){clearInterval(t);t=setInterval(function(){vai((i+1)%sf.length);},5000);}
-  window.onLingua=testo;
-  pd.children[0].classList.add("on");testo();riparti();
-})();
-</script>
 </body>
 </html>
