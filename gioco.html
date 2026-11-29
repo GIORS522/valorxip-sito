@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il gioco · ValorXIP</title>
+<meta name="description" content="Come funziona ValorXIP: la scuola di scacchi in sei tappe, le sfide con i personaggi di Pinocchio, la partita con un amico, l'album delle figurine.">
+<meta property="og:image" content="https://valorxip.com/img/anteprima_2026.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-pagina="gioco">
+<div id="barra"></div>
+
+<header class="testata">
+  <h1 data-t="h1"></h1>
+  <p data-t="intro"></p>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="h_porte"></h2>
+    <p class="sotto" data-t="porte"></p>
+    <div class="tre">
+      <div class="card"><img class="fig" src="img/storia/pinocchio_saluta.webp" alt="" width="422" height="640"><h3 data-t="p1t"></h3><p data-t="p1"></p><a class="link" href="#imparo" data-t="vai"></a></div>
+      <div class="card"><img class="fig" src="img/storia/avversario_lucignolo.webp" alt="" width="631" height="640"><h3 data-t="p2t"></h3><p data-t="p2"></p><a class="link" href="#sfide" data-t="vai"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="blu" id="imparo">
+  <div class="wrap">
+    <h2 data-t="h_imparo"></h2>
+    <p class="sotto" data-t="imparo"></p>
+    <div class="medaglie">
+      <figure><img src="img/m_pedone.webp" alt="" width="220" height="260"><figcaption><span class="num">1</span><span data-t="t1"></span></figcaption></figure>
+      <figure><img src="img/m_torre.webp" alt="" width="220" height="260"><figcaption><span class="num">2</span><span data-t="t2"></span></figcaption></figure>
+      <figure><img src="img/m_alfiere.webp" alt="" width="220" height="260"><figcaption><span class="num">3</span><span data-t="t3"></span></figcaption></figure>
+      <figure><img src="img/m_cavallo.webp" alt="" width="220" height="260"><figcaption><span class="num">4</span><span data-t="t4"></span></figcaption></figure>
+      <figure><img src="img/m_regina_re.webp" alt="" width="220" height="260"><figcaption><span class="num">5</span><span data-t="t5"></span></figcaption></figure>
+      <figure><img src="img/m_scacchiera.webp" alt="" width="220" height="260"><figcaption><span class="num">6</span><span data-t="t6"></span></figcaption></figure>
+    </div>
+    <div class="tre" style="margin-top:40px;color:var(--inchiostro)">
+      <div class="card"><div class="ico">🪜</div><h3 data-t="i1t"></h3><p data-t="i1"></p></div>
+      <div class="card"><div class="ico">🦗</div><h3 data-t="i2t"></h3><p data-t="i2"></p></div>
+      <div class="card"><div class="ico">⭐</div><h3 data-t="i3t"></h3><p data-t="i3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sfide">
+  <div class="wrap">
+    <h2 data-t="h_sfide"></h2>
+    <p class="sotto" data-t="sfide"></p>
+    <div class="avversari">
+      <div class="avv"><img src="img/storia/avversario_lucignolo.webp" alt="" width="631" height="640" loading="lazy"><h3 data-t="v1t"></h3><p data-t="v1"></p></div>
+      <div class="avv"><img src="img/storia/avversario_gatto_volpe.webp" alt="" width="640" height="640" loading="lazy"><h3 data-t="v2t"></h3><p data-t="v2"></p></div>
+      <div class="avv"><img src="img/storia/avversario_mangiafuoco.webp" alt="" width="640" height="640" loading="lazy"><h3 data-t="v3t"></h3><p data-t="v3"></p></div>
+      <div class="avv"><img src="img/storia/avversario_pescecane.webp" alt="" width="640" height="640" loading="lazy"><h3 data-t="v4t"></h3><p data-t="v4"></p></div>
+    </div>
+    <div class="tre" style="margin-top:34px">
+      <div class="card"><div class="ico">🎚️</div><h3 data-t="s1t"></h3><p data-t="s1"></p></div>
+      <div class="card"><div class="ico">💡</div><h3 data-t="s2t"></h3><p data-t="s2"></p></div>
+      <div class="card"><div class="ico">👫</div><h3 data-t="s3t"></h3><p data-t="s3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="crema" id="album">
+  <div class="wrap">
+    <h2 data-t="h_album"></h2>
+    <p class="sotto" data-t="album"></p>
+    <div class="figurine" id="figurine"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tre">
+      <div class="card"><img class="fig" src="img/storia/scena_geppetto_intaglia.webp" alt="" width="640" height="637" loading="lazy"><h3 data-t="l1t"></h3><p data-t="l1"></p><a class="link" href="storia.html" data-t="l1b"></a></div>
+      <div class="card"><img class="fig" src="img/storia/xip_applaude.webp" alt="" width="427" height="640" loading="lazy"><h3 data-t="l2t"></h3><p data-t="l2"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blu contatti">
+  <div class="wrap">
+    <h2 data-t="h_cta"></h2>
+    <p class="sotto" data-t="cta"></p>
+    <a class="btn" href="tester.html" data-t="b_tester"></a>
+  </div>
+</section>
+
+<footer id="piede"></footer>
+
+<script>
+var FIG=["01_pinocchio","02_geppetto","03_xip","04_mastro_ciliegia","05_mangiafuoco","06_gatto_volpe","07_fata_turchina","08_pinocchio_pensa","09_naso_lungo","10_lucignolo","11_omino_di_burro","12_orecchie_asino","13_pescecane","14_tonno","15_bambino_vero"];
+window.onLingua=function(l){
+  var box=document.getElementById("figurine");
+  box.innerHTML=FIG.map(function(n){return '<img src="img/figurine/'+l+'/'+n+'.webp" alt="" width="300" height="420" loading="lazy">';}).join("");
+};
+window.P={
+it:{_titolo:"Il gioco · ValorXIP",
+ h1:"Come funziona il gioco",
+ intro:"ValorXIP è una scuola di scacchi dentro la storia di Pinocchio. Si comincia da zero e si arriva a giocare una partita vera contro i personaggi della fiaba.",
+ h_porte:"All'inizio scegli la tua strada",porte:"Nella pagina iniziale ci sono due grandi pulsanti: uno per chi impara e uno per chi sa già giocare.",
+ p1t:"Imparo gli scacchi",p1:"Per chi non ha mai giocato o vuole ripassare: Pinocchio ti accompagna in sei tappe, un pezzo alla volta.",
+ p2t:"So già giocare",p2:"Per chi conosce le regole: vai dritto alle sfide contro il computer, scegli il livello, oppure gioca con un amico.",
+ vai:"Vai →",
+ h_imparo:"La scuola: sei tappe",imparo:"Ogni tappa insegna un pezzo nuovo. Alla fine della sesta tappa Pinocchio diventa un bambino vero… e tu sei pronto per la partita vera!",
+ t1:"Il pedone",t2:"La torre",t3:"L'alfiere",t4:"Il cavallo",t5:"La regina e il re",t6:"La prima partita",
+ i1t:"Piccoli livelli",i1:"Ogni tappa ha tre livelli brevi: prima impari come si muove il pezzo, poi arrivano gli ostacoli e infine la caccia.",
+ i2t:"XIP ti aiuta",i2:"XIP, il grillo saggio, spiega con parole semplici e ti dà un consiglio quando serve. Quando sbagli dice «Attento!» e ti fa riprovare.",
+ i3t:"Stelle e medaglie",i3:"Meno errori fai, più stelle prendi (fino a tre per tappa). Alla fine di ogni tappa ricevi una medaglia d'oro. Le tappe si possono rigiocare quando vuoi.",
+ h_sfide:"La partita vera: sfida i personaggi della storia",
+ sfide:"Prima due lezioni importanti, «Come si esce dallo scacco» e «Quanto valgono i pezzi». Poi gli avversari, uno alla volta: basta vincere una partita per andare avanti.",
+ v1t:"Lucignolo",v1:"Gioca quasi a caso e lascia spesso i pezzi in presa. Perfetto per la prima partita intera!",
+ v2t:"Il Gatto e la Volpe",v2:"Mangiano tutto quello che trovano, ma non guardano se è una trappola.",
+ v3t:"Mangiafuoco",v3:"Il burattinaio pensa prima di muovere. È un avversario forte!",
+ v4t:"Il Terribile Pescecane",v4:"Il mostro del mare che inghiottì Geppetto. Pensa tre mosse avanti: è la sfida dei campioni!",
+ s1t:"Facile, Medio, Difficile",s1:"Ogni avversario si può sfidare a tre livelli. I livelli Medio e Difficile danno stelle in più.",
+ s2t:"Chiedi a XIP",s2:"Sei in difficoltà? In ogni partita puoi chiedere aiuto a XIP qualche volta: ti suggerisce una buona mossa.",
+ s3t:"Con un amico",s3:"Due giocatori sullo stesso telefono: con un amico, con il nonno, con chi vuoi.",
+ h_album:"L'album delle figurine",album:"Vincendo le stelle si sbloccano 15 figurine con i personaggi della storia. Ogni figurina si può scaricare, stampare e ritagliare!",
+ l1t:"La storia da leggere",l1:"Dentro il gioco c'è la storia di Pinocchio in 19 capitoli brevi, con le illustrazioni. Si legge quando si vuole, senza sblocchi.",l1b:"Leggila anche qui →",
+ l2t:"E domani?",l2:"Stiamo già pensando al futuro: nuovi personaggi, partite online con amici di tutto il mondo e tornei.",
+ h_cta:"Vuoi provarlo per primo?",cta:"Diventa tester: ci aiuti a far arrivare ValorXIP su Google Play.",b_tester:"Diventa tester"},
+en:{_titolo:"The game · ValorXIP",
+ h1:"How the game works",
+ intro:"ValorXIP is a chess school inside the story of Pinocchio. You start from scratch and end up playing a real game against the characters of the fairy tale.",
+ h_porte:"First, choose your path",porte:"The home screen has two big buttons: one for learners and one for those who already know how to play.",
+ p1t:"I'm learning chess",p1:"For those who have never played or want to brush up: Pinocchio takes you through six stages, one piece at a time.",
+ p2t:"I already play",p2:"For those who know the rules: go straight to the challenges against the computer, choose your level, or play with a friend.",
+ vai:"Go →",
+ h_imparo:"The school: six stages",imparo:"Each stage teaches a new piece. At the end of the sixth stage Pinocchio becomes a real boy… and you're ready for a real game!",
+ t1:"The pawn",t2:"The rook",t3:"The bishop",t4:"The knight",t5:"The queen and the king",t6:"The first game",
+ i1t:"Short levels",i1:"Each stage has three short levels: first you learn how the piece moves, then come the obstacles and finally the hunt.",
+ i2t:"XIP helps you",i2:"XIP, the wise cricket, explains things in simple words and gives you a tip when you need it. When you make a mistake he says “Careful!” and lets you try again.",
+ i3t:"Stars and medals",i3:"The fewer mistakes you make, the more stars you get (up to three per stage). At the end of each stage you receive a gold medal. You can replay the stages whenever you like.",
+ h_sfide:"The real game: challenge the characters of the story",
+ sfide:"First two important lessons, “How to get out of check” and “What the pieces are worth”. Then the opponents, one at a time: win one game to move on.",
+ v1t:"Lampwick",v1:"He plays almost at random and often leaves pieces hanging. Perfect for your first full game!",
+ v2t:"The Cat and the Fox",v2:"They gobble up everything they find, but never check whether it's a trap.",
+ v3t:"Fire-Eater",v3:"The puppet master thinks before he moves. He's a strong opponent!",
+ v4t:"The Terrible Dogfish",v4:"The sea monster that swallowed Geppetto. He thinks three moves ahead: the champions' challenge!",
+ s1t:"Easy, Medium, Hard",s1:"Each opponent can be challenged at three levels. Medium and Hard give you extra stars.",
+ s2t:"Ask XIP",s2:"Stuck? In every game you can ask XIP for help a few times: he suggests a good move.",
+ s3t:"With a friend",s3:"Two players on the same phone: with a friend, with grandpa, with anyone you like.",
+ h_album:"The card album",album:"By winning stars you unlock 15 cards with the characters of the story. Each card can be downloaded, printed and cut out!",
+ l1t:"The story to read",l1:"Inside the game there's the story of Pinocchio in 19 short illustrated chapters. Read it whenever you like, nothing to unlock.",l1b:"Read it here too →",
+ l2t:"What's next?",l2:"We're already thinking about the future: new characters, online games with friends all over the world, and tournaments.",
+ h_cta:"Want to try it first?",cta:"Become a tester: you'll help us bring ValorXIP to Google Play.",b_tester:"Become a tester"},
+fr:{_titolo:"Le jeu · ValorXIP",
+ h1:"Comment fonctionne le jeu",
+ intro:"ValorXIP est une école d'échecs dans l'histoire de Pinocchio. On part de zéro et on finit par jouer une vraie partie contre les personnages du conte.",
+ h_porte:"Au début, choisis ton chemin",porte:"L'écran d'accueil a deux grands boutons : un pour ceux qui apprennent et un pour ceux qui savent déjà jouer.",
+ p1t:"J'apprends les échecs",p1:"Pour ceux qui n'ont jamais joué ou veulent réviser : Pinocchio t'accompagne en six étapes, une pièce à la fois.",
+ p2t:"Je sais déjà jouer",p2:"Pour ceux qui connaissent les règles : va directement aux défis contre l'ordinateur, choisis ton niveau, ou joue avec un ami.",
+ vai:"Aller →",
+ h_imparo:"L'école : six étapes",imparo:"Chaque étape enseigne une nouvelle pièce. À la fin de la sixième étape, Pinocchio devient un vrai petit garçon… et toi, tu es prêt pour la vraie partie !",
+ t1:"Le pion",t2:"La tour",t3:"Le fou",t4:"Le cavalier",t5:"La dame et le roi",t6:"La première partie",
+ i1t:"Petits niveaux",i1:"Chaque étape a trois petits niveaux : d'abord tu apprends comment la pièce se déplace, puis viennent les obstacles et enfin la chasse.",
+ i2t:"XIP t'aide",i2:"XIP, le grillon sage, explique avec des mots simples et te donne un conseil quand il le faut. Quand tu te trompes, il dit « Attention ! » et te laisse réessayer.",
+ i3t:"Étoiles et médailles",i3:"Moins tu fais d'erreurs, plus tu gagnes d'étoiles (jusqu'à trois par étape). À la fin de chaque étape, tu reçois une médaille d'or. Tu peux rejouer les étapes quand tu veux.",
+ h_sfide:"La vraie partie : défie les personnages de l'histoire",
+ sfide:"D'abord deux leçons importantes, « Comment sortir de l'échec » et « Ce que valent les pièces ». Puis les adversaires, un par un : il suffit de gagner une partie pour avancer.",
+ v1t:"Lumignon",v1:"Il joue presque au hasard et laisse souvent ses pièces en prise. Parfait pour ta première partie complète !",
+ v2t:"Le Chat et le Renard",v2:"Ils mangent tout ce qu'ils trouvent, mais ne regardent pas si c'est un piège.",
+ v3t:"Mangefeu",v3:"Le montreur de marionnettes réfléchit avant de jouer. C'est un adversaire redoutable !",
+ v4t:"Le Terrible Requin",v4:"Le monstre marin qui a avalé Geppetto. Il pense trois coups à l'avance : le défi des champions !",
+ s1t:"Facile, Moyen, Difficile",s1:"Chaque adversaire peut être défié à trois niveaux. Les niveaux Moyen et Difficile donnent des étoiles en plus.",
+ s2t:"Demande à XIP",s2:"En difficulté ? Dans chaque partie, tu peux demander de l'aide à XIP quelques fois : il te propose un bon coup.",
+ s3t:"Avec un ami",s3:"Deux joueurs sur le même téléphone : avec un ami, avec papi, avec qui tu veux.",
+ h_album:"L'album des cartes",album:"En gagnant des étoiles, tu débloques 15 cartes avec les personnages de l'histoire. Chaque carte peut être téléchargée, imprimée et découpée !",
+ l1t:"L'histoire à lire",l1:"Dans le jeu, il y a l'histoire de Pinocchio en 19 courts chapitres illustrés. On la lit quand on veut, sans rien débloquer.",l1b:"La lire ici aussi →",
+ l2t:"Et demain ?",l2:"Nous pensons déjà à la suite : de nouveaux personnages, des parties en ligne avec des amis du monde entier et des tournois.",
+ h_cta:"Tu veux l'essayer en premier ?",cta:"Deviens testeur : tu nous aideras à faire arriver ValorXIP sur Google Play.",b_tester:"Devenir testeur"},
+de:{_titolo:"Das Spiel · ValorXIP",
+ h1:"So funktioniert das Spiel",
+ intro:"ValorXIP ist eine Schachschule in der Geschichte von Pinocchio. Du fängst bei null an und spielst am Ende eine echte Partie gegen die Figuren aus dem Märchen.",
+ h_porte:"Zuerst wählst du deinen Weg",porte:"Auf dem Startbildschirm gibt es zwei große Knöpfe: einen für alle, die lernen, und einen für alle, die schon spielen können.",
+ p1t:"Ich lerne Schach",p1:"Für alle, die noch nie gespielt haben oder auffrischen wollen: Pinocchio begleitet dich durch sechs Etappen, eine Figur nach der anderen.",
+ p2t:"Ich kann schon spielen",p2:"Für alle, die die Regeln kennen: direkt zu den Herausforderungen gegen den Computer, Stufe wählen – oder mit einem Freund spielen.",
+ vai:"Los →",
+ h_imparo:"Die Schule: sechs Etappen",imparo:"Jede Etappe lehrt eine neue Figur. Am Ende der sechsten Etappe wird Pinocchio ein echter Junge… und du bist bereit für die echte Partie!",
+ t1:"Der Bauer",t2:"Der Turm",t3:"Der Läufer",t4:"Der Springer",t5:"Die Dame und der König",t6:"Die erste Partie",
+ i1t:"Kleine Levels",i1:"Jede Etappe hat drei kurze Levels: Zuerst lernst du, wie die Figur zieht, dann kommen die Hindernisse und zum Schluss die Jagd.",
+ i2t:"XIP hilft dir",i2:"XIP, die weise Grille, erklärt alles mit einfachen Worten und gibt dir Tipps, wenn du sie brauchst. Wenn du einen Fehler machst, sagt sie „Vorsicht!“ und lässt dich es noch einmal versuchen.",
+ i3t:"Sterne und Medaillen",i3:"Je weniger Fehler du machst, desto mehr Sterne bekommst du (bis zu drei pro Etappe). Am Ende jeder Etappe gibt es eine Goldmedaille. Die Etappen kannst du jederzeit wiederholen.",
+ h_sfide:"Die echte Partie: Fordere die Figuren der Geschichte heraus",
+ sfide:"Zuerst zwei wichtige Lektionen: „Wie man dem Schach entkommt“ und „Was die Figuren wert sind“. Dann die Gegner, einer nach dem anderen: Eine gewonnene Partie reicht, um weiterzukommen.",
+ v1t:"Docht",v1:"Er spielt fast zufällig und lässt oft Figuren ungeschützt stehen. Perfekt für deine erste ganze Partie!",
+ v2t:"Der Kater und der Fuchs",v2:"Sie schnappen sich alles, was sie finden, aber merken nicht, ob es eine Falle ist.",
+ v3t:"Feuerfresser",v3:"Der Puppenspieler denkt nach, bevor er zieht. Er ist ein starker Gegner!",
+ v4t:"Der Schreckliche Haifisch",v4:"Das Meeresungeheuer, das Geppetto verschluckt hat. Es denkt drei Züge voraus: die Herausforderung der Champions!",
+ s1t:"Leicht, Mittel, Schwer",s1:"Jeden Gegner kannst du auf drei Stufen herausfordern. Mittel und Schwer bringen zusätzliche Sterne.",
+ s2t:"Frag XIP",s2:"Du weißt nicht weiter? In jeder Partie kannst du XIP ein paar Mal um Hilfe bitten: Sie schlägt dir einen guten Zug vor.",
+ s3t:"Mit einem Freund",s3:"Zwei Spieler auf demselben Handy: mit einem Freund, mit Opa, mit wem du willst.",
+ h_album:"Das Sammelalbum",album:"Mit gewonnenen Sternen schaltest du 15 Karten mit den Figuren der Geschichte frei. Jede Karte kannst du herunterladen, ausdrucken und ausschneiden!",
+ l1t:"Die Geschichte zum Lesen",l1:"Im Spiel steckt die Geschichte von Pinocchio in 19 kurzen, bebilderten Kapiteln. Lies sie, wann du willst – ohne Freischalten.",l1b:"Auch hier lesen →",
+ l2t:"Und morgen?",l2:"Wir denken schon an die Zukunft: neue Figuren, Online-Partien mit Freunden aus aller Welt und Turniere.",
+ h_cta:"Willst du es als Erster ausprobieren?",cta:"Werde Tester: Du hilfst uns, ValorXIP zu Google Play zu bringen.",b_tester:"Tester werden"},
+es:{_titolo:"El juego · ValorXIP",
+ h1:"Cómo funciona el juego",
+ intro:"ValorXIP es una escuela de ajedrez dentro de la historia de Pinocho. Se empieza desde cero y se acaba jugando una partida de verdad contra los personajes del cuento.",
+ h_porte:"Al principio eliges tu camino",porte:"La pantalla de inicio tiene dos grandes botones: uno para quien aprende y otro para quien ya sabe jugar.",
+ p1t:"Aprendo ajedrez",p1:"Para quien nunca ha jugado o quiere repasar: Pinocho te acompaña en seis etapas, una pieza cada vez.",
+ p2t:"Ya sé jugar",p2:"Para quien conoce las reglas: ve directo a los desafíos contra el ordenador, elige el nivel o juega con un amigo.",
+ vai:"Ir →",
+ h_imparo:"La escuela: seis etapas",imparo:"Cada etapa enseña una pieza nueva. Al final de la sexta etapa Pinocho se convierte en un niño de verdad… ¡y tú estás listo para la partida de verdad!",
+ t1:"El peón",t2:"La torre",t3:"El alfil",t4:"El caballo",t5:"La reina y el rey",t6:"La primera partida",
+ i1t:"Niveles cortos",i1:"Cada etapa tiene tres niveles cortos: primero aprendes cómo se mueve la pieza, luego llegan los obstáculos y al final la caza.",
+ i2t:"XIP te ayuda",i2:"XIP, el grillo sabio, explica con palabras sencillas y te da un consejo cuando hace falta. Cuando te equivocas dice «¡Cuidado!» y te deja intentarlo otra vez.",
+ i3t:"Estrellas y medallas",i3:"Cuantos menos errores cometes, más estrellas consigues (hasta tres por etapa). Al final de cada etapa recibes una medalla de oro. Puedes repetir las etapas cuando quieras.",
+ h_sfide:"La partida de verdad: desafía a los personajes de la historia",
+ sfide:"Primero dos lecciones importantes, «Cómo salir del jaque» y «Cuánto valen las piezas». Después los rivales, uno a uno: basta con ganar una partida para avanzar.",
+ v1t:"Mecha",v1:"Juega casi al azar y a menudo deja piezas sin proteger. ¡Perfecto para tu primera partida completa!",
+ v2t:"El Gato y el Zorro",v2:"Se comen todo lo que encuentran, pero no miran si es una trampa.",
+ v3t:"Tragafuegos",v3:"El titiritero piensa antes de mover. ¡Es un rival fuerte!",
+ v4t:"El Terrible Tiburón",v4:"El monstruo marino que se tragó a Geppetto. Piensa tres jugadas por delante: ¡el desafío de los campeones!",
+ s1t:"Fácil, Medio, Difícil",s1:"Cada rival se puede desafiar en tres niveles. Los niveles Medio y Difícil dan estrellas extra.",
+ s2t:"Pregunta a XIP",s2:"¿Te has atascado? En cada partida puedes pedir ayuda a XIP algunas veces: te sugiere una buena jugada.",
+ s3t:"Con un amigo",s3:"Dos jugadores en el mismo teléfono: con un amigo, con el abuelo, con quien quieras.",
+ h_album:"El álbum de cromos",album:"Ganando estrellas se desbloquean 15 cromos con los personajes de la historia. ¡Cada cromo se puede descargar, imprimir y recortar!",
+ l1t:"La historia para leer",l1:"Dentro del juego está la historia de Pinocho en 19 capítulos breves e ilustrados. Se lee cuando se quiere, sin desbloquear nada.",l1b:"Léela también aquí →",
+ l2t:"¿Y mañana?",l2:"Ya estamos pensando en el futuro: nuevos personajes, partidas en línea con amigos de todo el mundo y torneos.",
+ h_cta:"¿Quieres probarlo el primero?",cta:"Hazte tester: nos ayudarás a llevar ValorXIP a Google Play.",b_tester:"Hazte tester"}
+};
+</script>
+<script src="lingua.js"></script>
+</body>
+</html>

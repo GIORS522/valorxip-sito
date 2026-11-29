@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La storia di Pinocchio · ValorXIP</title>
+<meta name="description" content="Le avventure di Pinocchio raccontate di nuovo in 19 capitoli brevi, con le illustrazioni di ValorXIP. In 5 lingue.">
+<meta property="og:image" content="https://valorxip.com/img/anteprima_2026.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-pagina="storia">
+<div id="barra"></div>
+
+<header class="testata">
+  <h1 data-t="h1"></h1>
+  <p data-t="intro"></p>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="h_indice" id="indice"></h2>
+    <ol class="indice" id="elenco"></ol>
+  </div>
+</section>
+
+<section class="crema">
+  <div class="libro" id="libro"><p style="text-align:center" data-t="carico"></p></div>
+</section>
+
+<footer id="piede"></footer>
+
+<script>
+var IMG={logo_ValorXIP:"img/logo.webp"};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+window.onLingua=function(l){
+  var su=(window.P[l]||window.P.it).su;
+  fetch("storia/storia_"+l+".txt").then(function(r){return r.text();}).then(function(t){
+    var parti=t.replace(/\r/g,"").split(/^## /m).filter(function(x){return x.trim();});
+    var libro="",indice="";
+    parti.forEach(function(p,i){
+      var righe=p.split("\n"),tit=righe.shift().trim(),img="",corpo=[],par=[];
+      righe.forEach(function(r){
+        if(r.indexOf("@img ")===0){var n=r.slice(5).trim();img=IMG[n]||("img/storia/"+n+".webp");return;}
+        if(!r.trim()){if(par.length){corpo.push(par.join(" "));par=[];}return;}
+        par.push(r.trim());
+      });
+      if(par.length)corpo.push(par.join(" "));
+      var id="c"+i;
+      libro+='<article class="capitolo" id="'+id+'"><h2>'+esc(tit)+'</h2>'+(img?'<img src="'+img+'" alt="" loading="lazy">':'')+corpo.map(function(c){return "<p>"+esc(c)+"</p>";}).join("")+'<a class="su" href="#indice">↑ '+su+'</a></article>';
+      indice+='<li><a href="#'+id+'">'+esc(tit)+'</a></li>';
+    });
+    document.getElementById("libro").innerHTML=libro;
+    document.getElementById("elenco").innerHTML=indice;
+  }).catch(function(){});
+};
+window.P={
+it:{_titolo:"La storia di Pinocchio · ValorXIP",h1:"La storia di Pinocchio",intro:"Le avventure di Pinocchio raccontate di nuovo per i ragazzi di oggi: 19 capitoli brevi, da leggere la sera o tra una partita e l'altra. È la stessa storia che si trova dentro il gioco.",h_indice:"I capitoli",carico:"Sto aprendo il libro…",su:"Torna all'indice"},
+en:{_titolo:"The story of Pinocchio · ValorXIP",h1:"The story of Pinocchio",intro:"The adventures of Pinocchio retold for today's children: 19 short chapters to read at bedtime or between games. It's the same story you'll find inside the game.",h_indice:"The chapters",carico:"Opening the book…",su:"Back to the contents"},
+fr:{_titolo:"L'histoire de Pinocchio · ValorXIP",h1:"L'histoire de Pinocchio",intro:"Les aventures de Pinocchio racontées de nouveau pour les enfants d'aujourd'hui : 19 courts chapitres à lire le soir ou entre deux parties. C'est la même histoire que dans le jeu.",h_indice:"Les chapitres",carico:"J'ouvre le livre…",su:"Retour au sommaire"},
+de:{_titolo:"Die Geschichte von Pinocchio · ValorXIP",h1:"Die Geschichte von Pinocchio",intro:"Die Abenteuer des Pinocchio, neu erzählt für die Kinder von heute: 19 kurze Kapitel zum Lesen am Abend oder zwischen zwei Partien. Es ist dieselbe Geschichte wie im Spiel.",h_indice:"Die Kapitel",carico:"Ich schlage das Buch auf…",su:"Zurück zum Inhalt"},
+es:{_titolo:"La historia de Pinocho · ValorXIP",h1:"La historia de Pinocho",intro:"Las aventuras de Pinocho contadas de nuevo para los niños de hoy: 19 capítulos breves para leer por la noche o entre partida y partida. Es la misma historia que está dentro del juego.",h_indice:"Los capítulos",carico:"Abriendo el libro…",su:"Volver al índice"}
+};
+</script>
+<script src="lingua.js"></script>
+</body>
+</html>

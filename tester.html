@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diventa tester · ValorXIP</title>
+<meta name="description" content="Aiutaci a provare ValorXIP prima dell'uscita su Google Play: servono un telefono Android e un indirizzo Gmail.">
+<meta property="og:title" content="Diventa tester di ValorXIP">
+<meta property="og:description" content="Aiutaci a provare ValorXIP, il gioco per imparare gli scacchi con Pinocchio, prima dell'uscita su Google Play.">
+<meta property="og:image" content="https://valorxip.com/img/anteprima_2026.jpg">
+<meta property="og:url" content="https://valorxip.com/tester.html">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-pagina="tester">
+<div id="barra"></div>
+
+<header class="testata">
+  <h1 data-t="h1"></h1>
+  <p data-t="intro"></p>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="h_serve"></h2>
+    <div class="tre" style="max-width:760px;margin:0 auto">
+      <div class="card"><div class="ico">📱</div><h3 data-t="r1t"></h3><p data-t="r1"></p></div>
+      <div class="card"><div class="ico">✉️</div><h3 data-t="r2t"></h3><p data-t="r2"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="crema">
+  <div class="wrap">
+    <h2 data-t="h_passi"></h2>
+    <ol class="passi">
+      <li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li><li data-t="s4"></li><li data-t="s5"></li><li data-t="s6"></li>
+    </ol>
+    <p style="text-align:center;margin-top:24px"><a class="btn" id="mail" href="mailto:info@valorxip.com" data-t="b_mail"></a></p>
+    <p style="text-align:center;margin-top:14px;font-size:16px" data-t="o_whats"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="h_dom"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+    <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+  </div>
+</section>
+
+<section class="blu contatti">
+  <div class="wrap">
+    <img src="img/storia/xip_applaude.webp" alt="" width="427" height="640" style="width:130px;margin:0 auto 10px">
+    <h2 data-t="h_grazie"></h2>
+    <p class="sotto" data-t="grazie"></p>
+  </div>
+</section>
+
+<footer id="piede"></footer>
+
+<script>
+window.onLingua=function(l){
+  var p=window.P[l]||window.P.it;
+  document.getElementById("mail").href="mailto:info@valorxip.com?subject="+encodeURIComponent(p.m_ogg)+"&body="+encodeURIComponent(p.m_testo);
+};
+window.P={
+it:{_titolo:"Diventa tester · ValorXIP",
+ h1:"Diventa tester di ValorXIP",
+ intro:"Prima di uscire su Google Play, ValorXIP deve essere provato per almeno 14 giorni da almeno 12 persone. Ci dai una mano? È gratis e bastano pochi minuti.",
+ h_serve:"Cosa ti serve",
+ r1t:"Un telefono o tablet Android",r1:"Purtroppo con iPhone e iPad non si può: il test è solo su Google Play.",
+ r2t:"Un indirizzo Gmail",r2:"Quello che usi su quel telefono per Google Play.",
+ h_passi:"Come funziona, passo per passo",
+ s1:"<b>Mandaci il tuo indirizzo Gmail</b> con il pulsante qui sotto (o su WhatsApp, se ci conosci): ti aggiungiamo alla lista dei tester.",
+ s2:"<b>Ricevi il link per il test.</b> Te lo mandiamo noi appena Google approva la versione di prova: aprilo dal telefono.",
+ s3:"<b>Tocca «Diventa un tester».</b> Assicurati di usare lo stesso account Gmail che ci hai dato.",
+ s4:"<b>Tocca «Scarica da Google Play»</b> e installa ValorXIP come una normale app.",
+ s5:"<b>Tienilo installato per almeno 14 giorni.</b> È importante: se lo disinstalli prima, per Google non conta più.",
+ s6:"<b>Gioca ogni tanto e dicci cosa ne pensi.</b> Anche pochi minuti e due righe: cosa ti è piaciuto, cosa non funziona. Nel gioco c'è il pulsante «Dicci cosa ne pensi».",
+ b_mail:"✉️ Mandaci la tua Gmail",
+ o_whats:"Ci conosci? Puoi mandarci l'indirizzo anche su WhatsApp.",
+ m_ogg:"Voglio fare il tester di ValorXIP",
+ m_testo:"Ciao! Vorrei fare il tester di ValorXIP.\n\nIl mio indirizzo Gmail (quello del telefono Android): \n\nNome (facoltativo): \n",
+ h_dom:"Domande frequenti",
+ q1:"Costa qualcosa?",a1:"No. Il gioco è gratis, senza pubblicità e senza acquisti.",
+ q2:"Il gioco raccoglie i miei dati?",a2:"No. ValorXIP non chiede di registrarsi e non raccoglie dati personali. Il tuo indirizzo Gmail serve solo a Google per farti accedere al test. Leggi la nostra <a href=\"privacy.html\">informativa sulla privacy</a>.",
+ q3:"Possono fare i tester i ragazzi?",a3:"Sì, se hanno un account Gmail tutto loro (in Italia dai 14 anni). Se l'account del ragazzo è gestito dai genitori con Family Link potrebbe non funzionare: in quel caso si iscrive un genitore con la sua Gmail e il ragazzo gioca sul telefono dove è attivo quell'account.",
+ q4:"Non trovo il gioco su Google Play!",a4:"Durante il test ValorXIP non compare nella ricerca: si arriva solo dal link che ti mandiamo, dopo aver toccato «Diventa un tester». Il link può impiegare qualche ora per funzionare.",
+ q5:"Devo rispondere a un questionario?",a5:"No. Google controlla solo che il gioco resti installato e che venga usato. I tuoi commenti però ci aiutano tantissimo a migliorarlo!",
+ q6:"E dopo i 14 giorni?",a6:"Quando ValorXIP sarà pubblicato su Google Play per tutti, riceverai gli aggiornamenti come per ogni altra app. Grazie a te!",
+ h_grazie:"Grazie!",grazie:"Ogni tester ci avvicina al giorno in cui ValorXIP sarà su Google Play per tutti i ragazzi."},
+en:{_titolo:"Become a tester · ValorXIP",
+ h1:"Become a ValorXIP tester",
+ intro:"Before it comes out on Google Play, ValorXIP must be tested for at least 14 days by at least 12 people. Will you lend us a hand? It's free and only takes a few minutes.",
+ h_serve:"What you need",
+ r1t:"An Android phone or tablet",r1:"Unfortunately it won't work on iPhone or iPad: the test is on Google Play only.",
+ r2t:"A Gmail address",r2:"The one you use for Google Play on that phone.",
+ h_passi:"How it works, step by step",
+ s1:"<b>Send us your Gmail address</b> with the button below (or on WhatsApp, if you know us): we'll add you to the testers list.",
+ s2:"<b>Get the test link.</b> We'll send it to you as soon as Google approves the test version: open it on your phone.",
+ s3:"<b>Tap “Become a tester”.</b> Make sure you use the same Gmail account you gave us.",
+ s4:"<b>Tap “Download it on Google Play”</b> and install ValorXIP like any other app.",
+ s5:"<b>Keep it installed for at least 14 days.</b> This matters: if you uninstall it earlier, Google no longer counts you.",
+ s6:"<b>Play now and then and tell us what you think.</b> Even a few minutes and a couple of lines: what you liked, what doesn't work. In the game there's a “Tell us what you think” button.",
+ b_mail:"✉️ Send us your Gmail",
+ o_whats:"Do you know us? You can also send us your address on WhatsApp.",
+ m_ogg:"I want to be a ValorXIP tester",
+ m_testo:"Hi! I'd like to be a ValorXIP tester.\n\nMy Gmail address (the one on my Android phone): \n\nName (optional): \n",
+ h_dom:"Frequently asked questions",
+ q1:"Does it cost anything?",a1:"No. The game is free, with no ads and no purchases.",
+ q2:"Does the game collect my data?",a2:"No. ValorXIP doesn't ask you to sign up and doesn't collect personal data. Your Gmail address is only used by Google to give you access to the test. Read our <a href=\"privacy.html\">privacy policy</a>.",
+ q3:"Can teenagers be testers?",a3:"Yes, if they have their own Gmail account (in Italy from age 14). If a child's account is managed by the parents with Family Link it may not work: in that case a parent signs up with their own Gmail and the child plays on the phone where that account is active.",
+ q4:"I can't find the game on Google Play!",a4:"During the test ValorXIP doesn't show up in search: you can only reach it through the link we send you, after tapping “Become a tester”. The link may take a few hours to start working.",
+ q5:"Do I have to fill in a questionnaire?",a5:"No. Google only checks that the game stays installed and gets used. Your comments, though, help us a lot to make it better!",
+ q6:"And after the 14 days?",a6:"When ValorXIP is published on Google Play for everyone, you'll get updates like any other app. Thank you!",
+ h_grazie:"Thank you!",grazie:"Every tester brings us closer to the day ValorXIP is on Google Play for every child."},
+fr:{_titolo:"Devenir testeur · ValorXIP",
+ h1:"Deviens testeur de ValorXIP",
+ intro:"Avant de sortir sur Google Play, ValorXIP doit être testé pendant au moins 14 jours par au moins 12 personnes. Tu nous donnes un coup de main ? C'est gratuit et ça ne prend que quelques minutes.",
+ h_serve:"Ce qu'il te faut",
+ r1t:"Un téléphone ou une tablette Android",r1:"Malheureusement, ça ne marche pas sur iPhone ni iPad : le test se fait uniquement sur Google Play.",
+ r2t:"Une adresse Gmail",r2:"Celle que tu utilises pour Google Play sur ce téléphone.",
+ h_passi:"Comment ça marche, étape par étape",
+ s1:"<b>Envoie-nous ton adresse Gmail</b> avec le bouton ci-dessous (ou sur WhatsApp, si tu nous connais) : nous t'ajoutons à la liste des testeurs.",
+ s2:"<b>Reçois le lien du test.</b> Nous te l'envoyons dès que Google approuve la version de test : ouvre-le sur ton téléphone.",
+ s3:"<b>Touche « Devenir testeur ».</b> Vérifie que tu utilises le même compte Gmail que celui que tu nous as donné.",
+ s4:"<b>Touche « Télécharger sur Google Play »</b> et installe ValorXIP comme une application normale.",
+ s5:"<b>Garde-le installé pendant au moins 14 jours.</b> C'est important : si tu le désinstalles avant, Google ne te compte plus.",
+ s6:"<b>Joue de temps en temps et dis-nous ce que tu en penses.</b> Même quelques minutes et deux lignes : ce qui t'a plu, ce qui ne marche pas. Dans le jeu, il y a le bouton « Dis-nous ce que tu en penses ».",
+ b_mail:"✉️ Envoie-nous ton Gmail",
+ o_whats:"Tu nous connais ? Tu peux aussi nous envoyer ton adresse sur WhatsApp.",
+ m_ogg:"Je veux être testeur de ValorXIP",
+ m_testo:"Bonjour ! Je voudrais être testeur de ValorXIP.\n\nMon adresse Gmail (celle de mon téléphone Android) : \n\nPrénom (facultatif) : \n",
+ h_dom:"Questions fréquentes",
+ q1:"Est-ce que c'est payant ?",a1:"Non. Le jeu est gratuit, sans publicité et sans achats.",
+ q2:"Le jeu collecte-t-il mes données ?",a2:"Non. ValorXIP ne demande pas d'inscription et ne collecte pas de données personnelles. Ton adresse Gmail sert seulement à Google pour te donner accès au test. Lis notre <a href=\"privacy.html\">politique de confidentialité</a>.",
+ q3:"Les ados peuvent-ils être testeurs ?",a3:"Oui, s'ils ont leur propre compte Gmail. Si le compte de l'enfant est géré par les parents avec Family Link, cela peut ne pas fonctionner : dans ce cas, un parent s'inscrit avec son Gmail et l'enfant joue sur le téléphone où ce compte est actif.",
+ q4:"Je ne trouve pas le jeu sur Google Play !",a4:"Pendant le test, ValorXIP n'apparaît pas dans la recherche : on y accède seulement par le lien que nous t'envoyons, après avoir touché « Devenir testeur ». Le lien peut mettre quelques heures à fonctionner.",
+ q5:"Dois-je répondre à un questionnaire ?",a5:"Non. Google vérifie seulement que le jeu reste installé et qu'il est utilisé. Mais tes commentaires nous aident beaucoup à l'améliorer !",
+ q6:"Et après les 14 jours ?",a6:"Quand ValorXIP sera publié sur Google Play pour tous, tu recevras les mises à jour comme pour toute autre application. Merci à toi !",
+ h_grazie:"Merci !",grazie:"Chaque testeur nous rapproche du jour où ValorXIP sera sur Google Play pour tous les enfants."},
+de:{_titolo:"Tester werden · ValorXIP",
+ h1:"Werde Tester von ValorXIP",
+ intro:"Bevor ValorXIP bei Google Play erscheint, muss es mindestens 14 Tage lang von mindestens 12 Personen getestet werden. Hilfst du uns? Es ist kostenlos und dauert nur ein paar Minuten.",
+ h_serve:"Was du brauchst",
+ r1t:"Ein Android-Handy oder -Tablet",r1:"Mit iPhone und iPad geht es leider nicht: Der Test läuft nur über Google Play.",
+ r2t:"Eine Gmail-Adresse",r2:"Die, die du auf diesem Handy für Google Play verwendest.",
+ h_passi:"So funktioniert es, Schritt für Schritt",
+ s1:"<b>Schick uns deine Gmail-Adresse</b> mit dem Knopf unten (oder per WhatsApp, wenn du uns kennst): Wir setzen dich auf die Testerliste.",
+ s2:"<b>Du bekommst den Testlink.</b> Wir schicken ihn dir, sobald Google die Testversion freigibt: Öffne ihn auf dem Handy.",
+ s3:"<b>Tippe auf „Tester werden“.</b> Achte darauf, dasselbe Gmail-Konto zu verwenden, das du uns gegeben hast.",
+ s4:"<b>Tippe auf „Bei Google Play herunterladen“</b> und installiere ValorXIP wie eine normale App.",
+ s5:"<b>Lass es mindestens 14 Tage installiert.</b> Das ist wichtig: Wenn du es vorher deinstallierst, zählst du für Google nicht mehr.",
+ s6:"<b>Spiel ab und zu und sag uns deine Meinung.</b> Auch nur ein paar Minuten und zwei Zeilen: was dir gefallen hat, was nicht funktioniert. Im Spiel gibt es den Knopf „Sag uns deine Meinung“.",
+ b_mail:"✉️ Schick uns deine Gmail",
+ o_whats:"Kennst du uns? Du kannst uns deine Adresse auch per WhatsApp schicken.",
+ m_ogg:"Ich möchte Tester von ValorXIP werden",
+ m_testo:"Hallo! Ich möchte Tester von ValorXIP werden.\n\nMeine Gmail-Adresse (die von meinem Android-Handy): \n\nName (freiwillig): \n",
+ h_dom:"Häufige Fragen",
+ q1:"Kostet es etwas?",a1:"Nein. Das Spiel ist kostenlos, ohne Werbung und ohne Käufe.",
+ q2:"Sammelt das Spiel meine Daten?",a2:"Nein. ValorXIP verlangt keine Anmeldung und sammelt keine persönlichen Daten. Deine Gmail-Adresse braucht nur Google, um dir Zugang zum Test zu geben. Lies unsere <a href=\"privacy.html\">Datenschutzerklärung</a>.",
+ q3:"Können Jugendliche Tester sein?",a3:"Ja, wenn sie ein eigenes Gmail-Konto haben. Wird das Konto eines Kindes von den Eltern mit Family Link verwaltet, klappt es eventuell nicht: Dann meldet sich ein Elternteil mit der eigenen Gmail-Adresse an, und das Kind spielt auf dem Handy, auf dem dieses Konto aktiv ist.",
+ q4:"Ich finde das Spiel nicht bei Google Play!",a4:"Während des Tests erscheint ValorXIP nicht in der Suche: Du kommst nur über den Link hin, den wir dir schicken, nachdem du auf „Tester werden“ getippt hast. Es kann ein paar Stunden dauern, bis der Link funktioniert.",
+ q5:"Muss ich einen Fragebogen ausfüllen?",a5:"Nein. Google prüft nur, ob das Spiel installiert bleibt und benutzt wird. Deine Kommentare helfen uns aber sehr, es zu verbessern!",
+ q6:"Und nach den 14 Tagen?",a6:"Wenn ValorXIP für alle bei Google Play veröffentlicht ist, bekommst du die Updates wie bei jeder anderen App. Danke dir!",
+ h_grazie:"Danke!",grazie:"Jeder Tester bringt uns dem Tag näher, an dem ValorXIP für alle Kinder bei Google Play erscheint."},
+es:{_titolo:"Hazte tester · ValorXIP",
+ h1:"Hazte tester de ValorXIP",
+ intro:"Antes de salir en Google Play, ValorXIP debe ser probado durante al menos 14 días por al menos 12 personas. ¿Nos echas una mano? Es gratis y solo lleva unos minutos.",
+ h_serve:"Qué necesitas",
+ r1t:"Un teléfono o tableta Android",r1:"Por desgracia no funciona con iPhone ni iPad: la prueba es solo en Google Play.",
+ r2t:"Una dirección Gmail",r2:"La que usas para Google Play en ese teléfono.",
+ h_passi:"Cómo funciona, paso a paso",
+ s1:"<b>Envíanos tu dirección Gmail</b> con el botón de abajo (o por WhatsApp, si nos conoces): te añadimos a la lista de testers.",
+ s2:"<b>Recibe el enlace de la prueba.</b> Te lo enviamos en cuanto Google apruebe la versión de prueba: ábrelo en el teléfono.",
+ s3:"<b>Toca «Convertirse en tester».</b> Asegúrate de usar la misma cuenta Gmail que nos diste.",
+ s4:"<b>Toca «Descargar en Google Play»</b> e instala ValorXIP como una aplicación normal.",
+ s5:"<b>Mantenlo instalado al menos 14 días.</b> Es importante: si lo desinstalas antes, Google ya no te cuenta.",
+ s6:"<b>Juega de vez en cuando y dinos qué te parece.</b> Aunque sean pocos minutos y dos líneas: qué te ha gustado, qué no funciona. En el juego está el botón «Dinos qué te parece».",
+ b_mail:"✉️ Envíanos tu Gmail",
+ o_whats:"¿Nos conoces? También puedes enviarnos tu dirección por WhatsApp.",
+ m_ogg:"Quiero ser tester de ValorXIP",
+ m_testo:"¡Hola! Me gustaría ser tester de ValorXIP.\n\nMi dirección Gmail (la de mi teléfono Android): \n\nNombre (opcional): \n",
+ h_dom:"Preguntas frecuentes",
+ q1:"¿Cuesta algo?",a1:"No. El juego es gratis, sin publicidad y sin compras.",
+ q2:"¿El juego recoge mis datos?",a2:"No. ValorXIP no pide registrarse y no recoge datos personales. Tu dirección Gmail solo la usa Google para darte acceso a la prueba. Lee nuestra <a href=\"privacy.html\">política de privacidad</a>.",
+ q3:"¿Pueden ser testers los chicos?",a3:"Sí, si tienen su propia cuenta Gmail. Si la cuenta del chico la gestionan los padres con Family Link puede que no funcione: en ese caso se apunta uno de los padres con su Gmail y el chico juega en el teléfono donde está activa esa cuenta.",
+ q4:"¡No encuentro el juego en Google Play!",a4:"Durante la prueba ValorXIP no aparece en las búsquedas: solo se llega a través del enlace que te enviamos, después de tocar «Convertirse en tester». El enlace puede tardar unas horas en funcionar.",
+ q5:"¿Tengo que responder a un cuestionario?",a5:"No. Google solo comprueba que el juego siga instalado y que se use. ¡Pero tus comentarios nos ayudan muchísimo a mejorarlo!",
+ q6:"¿Y después de los 14 días?",a6:"Cuando ValorXIP se publique en Google Play para todos, recibirás las actualizaciones como en cualquier otra app. ¡Gracias!",
+ h_grazie:"¡Gracias!",grazie:"Cada tester nos acerca al día en que ValorXIP esté en Google Play para todos los chicos."}
+};
+</script>
+<script src="lingua.js"></script>
+</body>
+</html>
