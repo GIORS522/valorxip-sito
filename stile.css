@@ -145,3 +145,6 @@ footer a{color:inherit}
 }
 .blu .card h3{color:var(--blu)}
 .blu .card{color:var(--inchiostro)}
+.musica{border:0;background:rgba(255,255,255,.12);color:#fff;font-size:12px;padding:5px 10px;border-radius:14px;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:Georgia,serif}
+.musica[aria-pressed="true"]{background:var(--oro);color:var(--blu)}
+@media (max-width:760px){.musica{margin-left:auto}.lang{margin-left:0}}
