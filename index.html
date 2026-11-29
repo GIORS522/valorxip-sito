@@ -32,7 +32,10 @@
   .schermo{order:-1;flex-basis:100%}
   .vetrina .fumetto{font-size:13px;max-width:56vw}
 }
-@media (prefers-reduced-motion:reduce){.sf{transition:none}}
+/* il panorama del paese scorre piano da sinistra a destra e torna indietro */
+.hero{background:url("img/paese.webp") 0% 50%/cover no-repeat;animation:panorama 50s ease-in-out infinite alternate}
+@keyframes panorama{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.sf{transition:none}.hero{animation:none;background-position:50% 50%}}
 </style>
 </head>
 <body data-pagina="home">
