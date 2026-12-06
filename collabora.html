@@ -108,6 +108,7 @@
 window.onLingua=function(l){
   var p=window.P[l]||window.P.it;
   document.getElementById("mail").href="mailto:info@valorxip.com?subject="+encodeURIComponent(p.m_ogg)+"&body="+encodeURIComponent(p.m_testo);
+  if(window.altMail) window.altMail(l,p.m_ogg,p.m_testo);
 };
 window.P={
 it:{_titolo:"Collabora con noi · ValorXIP",h1:"Collabora con noi",
@@ -237,6 +238,7 @@ es:{_titolo:"Colabora con nosotros · ValorXIP",h1:"Colabora con nosotros",
  m_testo:"Hola:\n\nsomos: \n\nNos gustaría colaborar con ValorXIP de esta forma: \n\nContacto: \n"}
 };
 </script>
+<script src="mail.js"></script>
 <script src="lingua.js"></script>
 </body>
 </html>

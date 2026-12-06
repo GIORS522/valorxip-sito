@@ -68,6 +68,7 @@
 window.onLingua=function(l){
   var p=window.P[l]||window.P.it;
   document.getElementById("mail").href="mailto:info@valorxip.com?subject="+encodeURIComponent(p.m_ogg)+"&body="+encodeURIComponent(p.m_testo);
+  if(window.altMail) window.altMail(l,p.m_ogg,p.m_testo);
 };
 window.P={
 it:{_titolo:"Diventa tester · ValorXIP",
@@ -197,6 +198,7 @@ es:{_titolo:"Hazte tester · ValorXIP",
  h_grazie:"¡Gracias!",grazie:"Cada tester nos acerca al día en que ValorXIP esté en Google Play para todos los chicos."}
 };
 </script>
+<script src="mail.js"></script>
 <script src="lingua.js"></script>
 </body>
 </html>
